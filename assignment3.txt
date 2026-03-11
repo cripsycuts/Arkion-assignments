@@ -1,0 +1,37 @@
+Build a Next.js application (TypeScript required) with the following:
+Functional Requirements
+1. Inventory Dashboard
+o Display a list of items (simulate 50k+ records)
+o Columns: ID, Name, Type, Status, Last Updated
+o Filtering + sorting
+o Pagination or virtualized rendering
+2. Detail View
+o Click an item → view details page
+o Use SSR or Server Components
+3. Accessibility
+o Keyboard navigable
+o Proper semantic HTML
+o Accessible table markup
+o Screen-reader friendly labels
+4. Performance
+o Avoid unnecessary re-renders
+o Optimize rendering for large datasets
+o Explain performance decision  in README
+
+Technical Constraints
+• Next.js (latest stable)
+• TypeScript
+• Functional components only
+• No UI frameworks required (optional)
+
+
+Bonus:
+• Use virtualization (e.g., react-window)
+• Implement loading/skeleton states
+• Use React.memo, useCallback, useMemo appropriately
+• Accessibility testing notes (axe, Lighthouse)
+• Clean folder structure and reusable components
+
+What the Candidate Must Deliver
+• Write working version of the code, upload it into your Github page & provide link to
+your Github page. 
