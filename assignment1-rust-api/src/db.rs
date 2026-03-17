@@ -9,14 +9,22 @@ pub async fn init_pool(database_url: &str) -> PgPool {
         .await
         .expect("Failed to connect to database");
 
-    // Run SQL migration
-    sqlx::query(include_str!("../migrations/001_create_certificates.sql"))
-        .execute(&pool)
-        .await
-        .unwrap_or_else(|e| {
-            tracing::warn!("Migration may have already been applied: {}", e);
-            Default::default()
-        });
+    // Run SQL migration statements one at a time
+    // (sqlx::query doesn't support multiple statements in a single call)
+    let migration = include_str!("../migrations/001_create_certificates.sql");
+    for statement in migration.split(';') {
+        let trimmed = statement.trim();
+        if trimmed.is_empty() {
+            continue;
+        }
+        sqlx::query(trimmed)
+            .execute(&pool)
+            .await
+            .unwrap_or_else(|e| {
+                tracing::warn!("Migration statement skipped (may already exist): {}", e);
+                Default::default()
+            });
+    }
 
     tracing::info!("Database connected and migrations applied");
     pool
